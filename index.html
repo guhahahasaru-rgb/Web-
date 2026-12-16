@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>市民体育館 卓球教室｜初心者体験会 申込</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --accent: #ff6d00;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: #e5e7eb;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 90px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08);
+    }
+    header {
+      background: var(--card);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text);
+      padding: 2px 6px;
+    }
+    header h1 { font-size: 16px; font-weight: 700; }
+    .step-bar {
+      display: flex;
+      background: var(--card);
+      padding: 8px 16px;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 4px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .step.active { background: #e8f0fe; color: var(--primary); }
+    .screen { display: none; padding: 16px; }
+    .screen.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      color: #fff; font-weight: 700; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff3e0;
+      color: #e65100;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sub {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      margin-top: 10px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+    }
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .price { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .seat { background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+    .info-row { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--muted); font-size: 12px; display: block; margin-bottom: 2px; }
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 20;
+    }
+    .sticky-cta.active { display: flex; }
+    .chip-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .chip {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .chip.selected { border-color: var(--primary); background: #e8f0fe; color: var(--primary); }
+    label.field-label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .radio-row { display: flex; gap: 8px; }
+    .radio-pill {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-pill.selected { border-color: var(--primary); background: #e8f0fe; color: var(--primary); }
+    .flow-steps { display: flex; justify-content: space-between; margin: 12px 0; text-align: center; }
+    .flow-item { flex: 1; background: #f3f4f6; margin: 0 3px; padding: 10px 4px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button class="back-btn" id="backBtn" onclick="goBack()" style="visibility:hidden;">←</button>
+      <h1 id="headerTitle">教室のプロフィール</h1>
+    </header>
+
+    <div class="step-bar">
+      <div class="step active" id="st1">1.入口</div>
+      <div class="step" id="st2">2.詳細</div>
+      <div class="step" id="st3">3.入力</div>
+      <div class="step" id="st4">4.完了</div>
+    </div>
+
+    <!-- S1: SNSプロフィール入口 -->
+    <section class="screen active" id="s1">
+      <div class="card">
+        <div class="profile-head">
+          <div class="avatar">卓球</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">市民体育館 卓球教室</div>
+            <div style="font-size:12px; color:var(--muted);">@shimin_takkyu</div>
+          </div>
+        </div>
+        <p style="font-size:14px; line-height:1.6; margin-bottom:14px;">
+          初心者と子ども向けの卓球教室。<br>
+          毎週土曜 14:00 から体験会を開催しています。
+        </p>
+        <button class="btn" onclick="goTo(2)">体験会の予約はこちら →</button>
+      </div>
+
+      <div class="card" onclick="goTo(2)" style="cursor:pointer;">
+        <span class="badge">初めて歓迎</span>
+        <div style="font-weight:700; font-size:15px; margin-bottom:4px;">12/19（土）14:00 初心者体験会</div>
+        <div style="font-size:13px; color:var(--muted);">¥500・ラケット貸出無料 ｜ <strong style="color:#b91c1c;">残り3席</strong></div>
+      </div>
+    </section>
+
+    <!-- S2: 体験会詳細 -->
+    <section class="screen" id="s2">
+      <div class="hero-banner">
+        <span class="badge">初めての方 歓迎</span>
+        <h2 style="font-size:20px; margin-bottom:6px;">土曜の初心者体験会</h2>
+        <p style="font-size:13px; opacity:0.95;">ラケット貸出無料・動きやすい服装でOK</p>
+      </div>
+
+      <div class="card">
+        <div class="price-box">
+          <div>
+            <div style="font-size:12px; color:var(--muted);">参加費（当日現金）</div>
+            <div class="price">¥500 <span style="font-size:12px; font-weight:600; color:var(--text);">/ ラケット貸出無料</span></div>
+          </div>
+          <span class="seat">残り3席</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">日時</span>
+          <strong>12/19（土）14:00–15:30</strong>
+        </div>
+        <div class="info-row">
+          <span class="info-label">場所</span>
+          <strong>市民体育館 2F 卓球室</strong>
+        </div>
+        <div class="info-row">
+          <span class="info-label">対象</span>
+          未経験・ブランクOK（大人・子ども・親子歓迎）
+        </div>
+        <div class="info-row">
+          <span class="info-label">持ち物</span>
+          室内シューズ、タオル、飲み物
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 申込フォーム（3項目） -->
+    <section class="screen" id="s3">
+      <div class="card">
+        <div style="font-size:13px; color:var(--primary); font-weight:700; margin-bottom:4px;">入力は約30秒・3項目だけ</div>
+        <label class="field-label">1. 日時を選ぶ</label>
+        <div class="chip-group" id="dateChips">
+          <button type="button" class="chip selected" onclick="selectDate(this, '12/19（土）14:00–15:30')">
+            <span>12/19（土）14:00</span><span>残り3席</span>
+          </button>
+          <button type="button" class="chip" onclick="selectDate(this, '12/26（土）14:00–15:30')">
+            <span>12/26（土）14:00</span><span>空きあり</span>
+          </button>
+          <button type="button" class="chip" onclick="selectDate(this, '1/9（土）14:00–15:30')">
+            <span>1/9（土）14:00</span><span>空きあり</span>
+          </button>
+        </div>
+
+        <label class="field-label" for="userName">2. お名前</label>
+        <input type="text" id="userName" placeholder="例：山田 花子" />
+
+        <label class="field-label">3. 連絡先（受け取り方法）</label>
+        <div class="radio-row" id="contactType">
+          <div class="radio-pill selected" onclick="selectPill(this, 'contactType')">LINE</div>
+          <div class="radio-pill" onclick="selectPill(this, 'contactType')">メール</div>
+        </div>
+        <input type="text" id="contactValue" placeholder="LINE表示名 または メールアドレス" style="margin-top:8px;" />
+
+        <label class="field-label">卓球は初めてですか？</label>
+        <div class="radio-row" id="expType">
+          <div class="radio-pill selected" onclick="selectPill(this, 'expType')">はい（初めて）</div>
+          <div class="radio-pill" onclick="selectPill(this, 'expType')">いいえ（経験あり）</div>
+        </div>
+
+        <p class="note">※ キャンセルは前日まで無料です。<br>※ 確認画面はなく、送信で予約が完了します。</p>
+        <button class="btn" style="margin-top:14px;" onclick="submitForm()">この内容で申し込む</button>
+      </div>
+    </section>
+
+    <!-- S4: 完了画面 -->
+    <section class="screen" id="s4">
+      <div class="card" style="border-top: 4px solid #16a34a;">
+        <div style="color:#16a34a; font-weight:700; font-size:13px;">✓ 予約が完了しました</div>
+        <h2 style="font-size:20px; margin:4px 0 8px;">当日、お気軽にどうぞ！</h2>
+        <div style="background:#f3f4f6; padding:10px; border-radius:8px; font-size:13px; margin-bottom:10px;">
+          予約番号：<strong>#A-1042</strong> ／ お名前：<strong id="doneName">ゲスト</strong> 様
+        </div>
+        <div class="info-row">
+          <span class="info-label">予約日時</span>
+          <strong id="doneDate">12/19（土）14:00–15:30</strong>
+        </div>
+        <div class="info-row">
+          <span class="info-label">場所</span>
+          <strong>市民体育館 2F 卓球室</strong>
+        </div>
+        <div class="info-row">
+          <span class="info-label">料金</span>
+          <strong>¥500（当日現金・ラケット貸出無料）</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; font-size:14px;">当日の流れ（約90分）</div>
+        <div class="flow-steps">
+          <div class="flow-item">1. 受付</div>
+          <div class="flow-item">2. 着替え</div>
+          <div class="flow-item">3. 体験</div>
+        </div>
+        <div style="font-weight:700; font-size:14px; margin-top:12px;">持ち物チェック</div>
+        <p style="font-size:13px; margin-top:4px; line-height:1.6;">・室内シューズ<br>・タオル<br>・飲み物（水・スポーツドリンク）</p>
+        <button class="btn" style="margin-top:14px;" onclick="alert('カレンダー予定を作成しました！')">📅 カレンダーに追加</button>
+        <button class="btn btn-sub" onclick="alert('公式LINEリマインドを設定しました！')">💬 公式LINEでリマインドを受け取る</button>
+      </div>
+    </section>
+
+    <!-- S2用 画面下固定CTA -->
+    <div class="sticky-cta" id="stickyCta">
+      <div>
+        <div style="font-weight:800; font-size:18px; color:var(--primary);">¥500</div>
+        <div style="font-size:11px; color:#b91c1c; font-weight:700;">残り3席</div>
+      </div>
+      <button class="btn" style="flex:1;" onclick="goTo(3)">予約する</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 1;
+    let chosenDate = '12/19（土）14:00–15:30';
+    const titles = {
+      1: '教室のプロフィール',
+      2: '体験会の詳細',
+      3: '予約フォーム入力',
+      4: '予約完了'
+    };
+
+    function goTo(step) {
+      current = step;
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById('s' + step).classList.add('active');
+
+      document.querySelectorAll('.step').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === step);
+      });
+
+      document.getElementById('headerTitle').textContent = titles[step];
+      document.getElementById('backBtn').style.visibility = (step > 1 && step < 4) ? 'visible' : 'hidden';
+      document.getElementById('stickyCta').classList.toggle('active', step === 2);
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      if (current > 1) goTo(current - 1);
+    }
+
+    function selectDate(btn, dateStr) {
+      document.querySelectorAll('#dateChips .chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      chosenDate = dateStr;
+    }
+
+    function selectPill(el, groupId) {
+      document.querySelectorAll('#' + groupId + ' .radio-pill').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function submitForm() {
+      const name = document.getElementById('userName').value.trim();
+      const contact = document.getElementById('contactValue').value.trim();
+      if (!name || !contact) {
+        alert('お名前と連絡先を入力してください');
+        return;
+      }
+      document.getElementById('doneName').textContent = name;
+      document.getElementById('doneDate').textContent = chosenDate;
+      goTo(4);
+    }
+  </script>
+</body>
+</html>
