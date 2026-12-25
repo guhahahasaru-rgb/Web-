@@ -20,6 +20,7 @@
       background: var(--bg);
       color: var(--text);
       padding: 16px;
+      line-height: 1.6;
     }
     .card {
       max-width: 460px;
@@ -65,6 +66,11 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover,
+    button:active {
+      opacity: 0.85;
     }
     #msg {
       margin-top: 14px;
@@ -114,10 +120,14 @@
   </main>
 
   <script>
-    document.getElementById("reserveForm").addEventListener("submit", function (e) {
+    const form = document.getElementById("reserveForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      document.getElementById("msg").textContent =
-        "仮の受付テストは完了しました（実際の予約保存にはGoogleフォーム連携が必要です）。";
+      const name = form.elements.name.value.trim();
+      msg.textContent =
+        `${name}さんの仮の受付テストは完了しました（実際の予約保存にはGoogleフォーム連携が必要です）。`;
     });
   </script>
 </body>
