@@ -1,196 +1,118 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>練習内容 | 青森大学 卓球教室</title>
-<style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>練習内容 | 青森大学 卓球教室</title>
+  <style>
     :root {
-
       --bg: #0b0d10;
-
       --surface: #171a20;
-
       --text: #f3f5f8;
-
       --muted: #a2aab6;
-
       --accent: #2f74e8;
-
       --border: rgba(255, 255, 255, 0.08);
-
     }
-
     * { box-sizing: border-box; }
-
     body {
-
       margin: 0;
-
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-
       background: var(--bg);
-
       color: var(--text);
-
       padding: 16px;
-
       line-height: 1.6;
-
     }
-
     .wrap {
-
       max-width: 460px;
-
       margin: 0 auto;
-
       display: grid;
-
       gap: 14px;
-
     }
-
     .back {
-
       display: inline-block;
-
       width: fit-content;
-
       color: var(--text);
-
       background: var(--surface);
-
       border: 1px solid var(--border);
-
       text-decoration: none;
-
       font-size: 14px;
-
       font-weight: 700;
-
       padding: 8px 14px;
-
       border-radius: 999px;
-
     }
-
     .card {
-
       background: var(--surface);
-
       border: 1px solid var(--border);
-
       border-radius: 18px;
-
       padding: 18px;
-
     }
-
     h1 {
-
       margin: 0 0 12px;
-
       font-size: 22px;
-
     }
-
     h2 {
-
       margin: 0 0 8px;
-
       font-size: 16px;
-
       color: #93c5fd;
-
     }
-
     .photo {
-
       width: 100%;
-
       border-radius: 12px;
-
       display: block;
-
       margin-bottom: 14px;
-
     }
-
     p {
-
       margin: 0 0 12px;
-
       font-size: 14px;
-
       color: var(--text);
-
     }
-
     ul {
-
       margin: 0;
-
       padding-left: 18px;
-
       font-size: 14px;
-
       color: var(--muted);
-
     }
-
     li { margin-bottom: 6px; }
-
     .btn {
-
       display: block;
-
       width: 100%;
-
       background: var(--accent);
-
       color: #fff;
-
       text-decoration: none;
-
       text-align: center;
-
       font-weight: 700;
-
       font-size: 15px;
-
       padding: 14px 16px;
-
       border-radius: 12px;
-
+      transition: opacity 0.2s;
     }
-</style>
+    .btn:hover,
+    .btn:active {
+      opacity: 0.85;
+    }
+  </style>
 </head>
 <body>
-<main class="wrap">
-<a class="back" href="index.html">← トップへ戻る</a>
-<section class="card">
-<h1>練習内容</h1>
-<img class="photo" src="IMG_3132.jpeg" alt="練習の様子" />
-<p>
-
+  <main class="wrap">
+    <a class="back" href="index.html">← トップへ戻る</a>
+    <section class="card">
+      <h1>練習内容</h1>
+      <img class="photo" src="IMG_3132.jpeg" alt="練習の様子" />
+      <p>
         レベルや年齢に合わせてグループ分けを行うので、初めての方も無理なくステップアップできます。
-
         まずは「ラリーを続ける楽しさ」から一緒に体験しましょう。
-</p>
-</section>
-<section class="card">
-<h2>当日の流れ（例・90分）</h2>
-<ul>
-<li>準備運動・フットワーク（15分）</li>
-<li>基礎打ち：フォア・バック・サーブ練習（35分）</li>
-<li>課題練習・多球練習（25分）</li>
-<li>ミニゲーム・クールダウン（15分）</li>
-</ul>
-</section>
-<a class="btn" href="index.html#reserve">体験会の予約はこちら →</a>
-</main>
+      </p>
+    </section>
+    <section class="card">
+      <h2>当日の流れ（例・90分）</h2>
+      <ul>
+        <li>準備運動・フットワーク（15分）</li>
+        <li>基礎打ち：フォア・バック・サーブ練習（35分）</li>
+        <li>課題練習・多球練習（25分）</li>
+        <li>ミニゲーム・クールダウン（15分）</li>
+      </ul>
+    </section>
+    <a class="btn" href="index.html#reserve">体験会の予約はこちら →</a>
+  </main>
 </body>
 </html>
- 
